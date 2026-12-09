@@ -58,3 +58,8 @@ As a team member I can search tasks by title so I can quickly find a task on a b
 - Given tasks "Write PRD" and "Fix login", when I request `GET /api/tasks?q=prd`, then only "Write PRD" is returned (case-insensitive).
 - Given no task title contains "xyz", when I request `GET /api/tasks?q=xyz`, then the API returns 200 and an empty list.
 - Given I type "PRD" in the "Search by title" box on the board, then only matching tasks are shown; clearing the box restores all tasks.
+
+## US-07 Move tasks backward & clear filters (Feature 5 / MVP feedback, Lab 8)
+As a team member I can move a task backward between columns and clear active filters in one click.
+- Given a task is in "Doing", when I click "Move to To do", then it moves to the "To do" column and is saved via `PUT /api/tasks/:id`.
+- Given search or assignee filters are active, when I click "Clear filters", then both reset and all tasks are shown.
