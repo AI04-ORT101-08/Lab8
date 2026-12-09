@@ -28,3 +28,7 @@
 - Audited the repo and documented findings + triage in `docs/security-report.md`.
 - Fixed 3 real issues at root cause with tests in `server/tests/security.test.ts`: CORS origin allowlist, `X-Powered-By` removal + security headers, and `zod` query validation + `16kb` JSON body limit.
 - Added `npm audit --workspaces --audit-level=high` and the Semgrep `security` job to `.github/workflows/ci.yml`, plus security rules in `CLAUDE.md`.
+
+## Entry 6 - Code Review & Debugging (Lab 8)
+- Opened PR #1 (`feat/us-07-mvp-fixes`, ~89 lines changed, 33 tests + E2E passing) for cross-team human + AI review.
+- Prepared `docs/review-comparison.md` (comment judgment, precision/rate metrics, category breakdown, heuristics) and `docs/bug-hunt.md` (5-step Reproduce -> Isolate -> Hypothesise -> Fix -> Regression template).
