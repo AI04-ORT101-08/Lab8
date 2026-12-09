@@ -3,13 +3,15 @@ import type { Task } from "../../api";
 interface TaskColumnProps {
   label: string;
   tasks: Task[];
+  prevLabel?: string;
   nextLabel?: string;
+  onMoveBack: (task: Task) => void;
   onMove: (task: Task) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
 }
 
-export function TaskColumn({ label, tasks, nextLabel, onMove, onEdit, onDelete }: TaskColumnProps) {
+export function TaskColumn({ label, tasks, prevLabel, nextLabel, onMoveBack, onMove, onEdit, onDelete }: TaskColumnProps) {
   return (
     <section className="column" aria-label={label}>
       <header className="column-header">
@@ -26,6 +28,11 @@ export function TaskColumn({ label, tasks, nextLabel, onMove, onEdit, onDelete }
               {t.assignee ?? "Unassigned"} · {new Date(t.createdAt).toLocaleDateString()}
             </small>
             <div className="task-actions">
+              {prevLabel && (
+                <button type="button" className="btn-secondary" onClick={() => onMoveBack(t)}>
+                  Move to {prevLabel}
+                </button>
+              )}
               {nextLabel && (
                 <button type="button" className="btn-accent" onClick={() => onMove(t)}>
                   Move to {nextLabel}

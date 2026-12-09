@@ -51,10 +51,10 @@ export default function App() {
     }
   }
 
+  const prev = (s: Status) => STATUSES[STATUSES.findIndex((c) => c.key === s) - 1];
   const next = (s: Status) => STATUSES[STATUSES.findIndex((c) => c.key === s) + 1];
 
-  async function move(t: Task) {
-    const target = next(t.status);
+  async function moveTo(t: Task, target?: { key: Status; label: string }) {
     if (!target) return;
     try {
       await api.update(t.id, { title: t.title, assignee: t.assignee, status: target.key });
@@ -119,6 +119,11 @@ export default function App() {
             ))}
           </select>
         </label>
+        {(query || filter !== "All") && (
+          <button type="button" className="btn-secondary" onClick={() => { setQuery(""); setFilter("All"); }}>
+            Clear filters
+          </button>
+        )}
       </div>
       {error && (
         <p className="error" role="alert">
@@ -131,8 +136,10 @@ export default function App() {
             key={col.key}
             label={col.label}
             tasks={visible.filter((t) => t.status === col.key)}
+            prevLabel={prev(col.key)?.label}
             nextLabel={next(col.key)?.label}
-            onMove={move}
+            onMoveBack={(t) => moveTo(t, prev(t.status))}
+            onMove={(t) => moveTo(t, next(t.status))}
             onEdit={edit}
             onDelete={remove}
           />
@@ -141,3 +148,4 @@ export default function App() {
     </main>
   );
 }
+
